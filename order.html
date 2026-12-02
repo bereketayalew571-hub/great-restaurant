@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Great Restaurant — Place Order</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #fff8ef 0%, #f5eadc 100%);
+      color: #241710;
+      padding: 24px;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 26px 22px 34px;
+      box-shadow: 0 18px 45px rgba(36, 23, 16, 0.1);
+      border: 1px solid #ead9c5;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #7c4218;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #fff4e8;
+      border: 1px solid #ecd3b8;
+    }
+
+    .brand-mini {
+      font-weight: 900;
+      font-size: 18px;
+      background: linear-gradient(90deg, #d62828, #f77f00, #2a9d8f, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h1 {
+      margin: 4px 0 6px;
+      font-size: 26px;
+      color: #2c1810;
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: #6b5344;
+      font-size: 15px;
+    }
+
+    .selected-box {
+      background: #fff6eb;
+      border: 1px solid #e9cba8;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .selected-cat {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fde6cc;
+      color: #8a4312;
+      margin-bottom: 6px;
+    }
+
+    .selected-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: #2c1810;
+    }
+
+    .selected-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: #d62828;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #3d2a1e;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #dfc8ad;
+      background: #fffcf8;
+      font-size: 15px;
+      color: #241710;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #f77f00;
+    }
+
+    .total-bar {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #241710;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 16px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #d62828, #f77f00);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 15px;
+      border-radius: 14px;
+      box-shadow: 0 10px 22px rgba(214, 40, 40, 0.24);
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .status-msg.err {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .track-section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px dashed #dfc8ad;
+    }
+
+    .track-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .track-btn {
+      border: none;
+      cursor: pointer;
+      background: #2c1810;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .track-results {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-item-card {
+      background: #fffaf4;
+      border: 1px solid #ead9c5;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .track-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top-bar">
+      <div class="nav-links">
+        <a href="menu.html" class="nav-link">← ወደ Menu</a>
+        <a href="index.html" class="nav-link">Home</a>
+      </div>
+      <span class="brand-mini">Great Restaurant</span>
+    </div>
+
+    <h1>Order Form</h1>
+    <p class="subtitle">የመረጡትን ምግብ ወይም መጠጥ መጠን እና መረጃዎን አስገብተው ትዕዛዝዎን ይላኩ።</p>
+
+    <div class="selected-box">
+      <div>
+        <span class="selected-cat" id="itemCategory">Menu Item</span>
+        <h2 class="selected-name" id="itemName">ያልተመረጠ ምግብ/መጠጥ</h2>
+      </div>
+      <div class="selected-price" id="unitPriceText">0 ETB</div>
+    </div>
+
+    <form id="orderForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="customerName">ሙሉ ስም (Full Name)</label>
+          <input type="text" id="customerName" required placeholder="ስምዎን ያስገቡ" />
+        </div>
+
+        <div class="field">
+          <label for="phone">ስልክ ቁጥር (Phone Number)</label>
+          <input type="tel" id="phone" required placeholder="09..." />
+        </div>
+
+        <div class="field">
+          <label for="quantity">ብዛት (Quantity)</label>
+          <input type="number" id="quantity" min="1" max="50" value="1" required />
+        </div>
+
+        <div class="field">
+          <label for="orderType">የአገልግሎት ዓይነት (Order Type)</label>
+          <select id="orderType">
+            <option value="Delivery">Delivery (ወደ ቤት/ቢሮ)</option>
+            <option value="Dine-in">Dine-in (በሬስቶራንት ውስጥ)</option>
+            <option value="Takeaway">Takeaway (ይዞ መሄድ)</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="address">አድራሻ ወይም የጠረጴዛ ቁጥር (Address / Table)</label>
+          <input type="text" id="address" required placeholder="ለምሳሌ፦ ባህር ዳር ቀበሌ 14 ወይም Table 4" />
+        </div>
+
+        <div class="field full">
+          <label for="notes">ልዩ ማስታወሻ (Optional Notes)</label>
+          <textarea id="notes" rows="2" placeholder="ተጨማሪ ፍላጎት ካለ እዚህ ይጻፉ..."></textarea>
+        </div>
+      </div>
+
+      <div class="total-bar">
+        <span>ጠቅላላ ዋጋ (Total Price)</span>
+        <span id="totalPriceText">0 ETB</span>
+      </div>
+
+      <button type="submit" class="submit-btn">ትዕዛዝ ላክ (Confirm Order)</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
+
+    <section class="track-section">
+      <h2 style="margin:0 0 6px; font-size:20px;">የትዕዛዝ ሁኔታ መከታተያ (Track Order)</h2>
+      <p style="margin:0; font-size:14px; color:#6b5344;">ትዕዛዝ የላኩበትን ስልክ ቁጥር አስገብተው የትዕዛዝዎን ሁኔታ ይመልከቱ።</p>
+      <div class="track-row">
+        <input type="tel" id="trackPhone" placeholder="ስልክ ቁጥርዎን ያስገቡ..." />
+        <button type="button" class="track-btn" id="trackBtn">ሁኔታ ፈልግ</button>
+      </div>
+      <div class="track-results" id="trackResults"></div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get("category") || "Menu";
+    const item = params.get("item") || "Custom Selection";
+    const unitPrice = Number(params.get("price")) || 0;
+
+    const itemCategoryEl = document.getElementById("itemCategory");
+    const itemNameEl = document.getElementById("itemName");
+    const unitPriceTextEl = document.getElementById("unitPriceText");
+    const quantityInput = document.getElementById("quantity");
+    const totalPriceTextEl = document.getElementById("totalPriceText");
+    const orderForm = document.getElementById("orderForm");
+    const statusMsg = document.getElementById("statusMsg");
+
+    itemCategoryEl.textContent = category;
+    itemNameEl.textContent = item;
+    unitPriceTextEl.textContent = `${unitPrice} ETB / 1`;
+
+    function updateTotal() {
+      const qty = Math.max(1, Number(quantityInput.value) || 1);
+      const total = unitPrice * qty;
+      totalPriceTextEl.textContent = `${total} ETB`;
+    }
+
+    quantityInput.addEventListener("input", updateTotal);
+    updateTotal();
+
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "";
+
+      const qty = Math.max(1, Number(quantityInput.value) || 1);
+      const payload = {
+        customerName: document.getElementById("customerName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        category,
+        item,
+        unitPrice,
+        quantity: qty,
+        totalPrice: unitPrice * qty,
+        orderType: document.getElementById("orderType").value,
+        address: document.getElementById("address").value.trim(),
+        notes: document.getElementById("notes").value.trim()
+      };
+
+      try {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || "ትዕዛዙን መላክ አልተቻለም።");
+        }
+
+        statusMsg.className = "status-msg ok";
+        statusMsg.textContent = `ትዕዛዝዎ በተሳካ ሁኔታ ተልኳል! Order ID: ${data.order.id} — Status: ${data.order.status}`;
+        document.getElementById("trackPhone").value = payload.phone;
+        orderForm.reset();
+        quantityInput.value = 1;
+        updateTotal();
+      } catch (err) {
+        statusMsg.className = "status-msg err";
+        statusMsg.textContent = err.message;
+      }
+    });
+
+    document.getElementById("trackBtn").addEventListener("click", async () => {
+      const phone = document.getElementById("trackPhone").value.trim();
+      const resultsEl = document.getElementById("trackResults");
+      resultsEl.innerHTML = "";
+
+      if (!phone) {
+        resultsEl.innerHTML = `<div class="order-item-card">እባክዎ መጀመሪያ ስልክ ቁጥር ያስገቡ።</div>`;
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/orders?phone=${encodeURIComponent(phone)}`);
+        const orders = await res.json();
+
+        if (!orders.length) {
+          resultsEl.innerHTML = `<div class="order-item-card">በዚህ ስልክ ቁጥር የተመዘገበ ትዕዛዝ አልተገኘም።</div>`;
+          return;
+        }
+
+        resultsEl.innerHTML = orders.map((o) => `
+          <div class="order-item-card">
+            <strong>${o.item}</strong> (${o.category}) × ${o.quantity} — <strong>${o.totalPrice} ETB</strong><br/>
+            <span>Order ID: ${o.id} | Type: ${o.orderType}</span><br/>
+            <span>Status: <strong>${o.status}</strong></span>
+            ${o.adminNote ? `<br/><span>መልዕክት: ${o.adminNote}</span>` : ""}
+          </div>
+        `).join("");
+      } catch {
+        resultsEl.innerHTML = `<div class="order-item-card">ሰርቨሩን ማግኘት አልተቻለም። Node.js server መነሳቱን ያረጋግጡ።</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Great Restaurant — Menu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #fff8ef 0%, #f5eadc 100%);
+      color: #241710;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .menu-wrap {
+      width: 100%;
+      max-width: 780px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px 24px 34px;
+      box-shadow: 0 18px 45px rgba(36, 23, 16, 0.1);
+      border: 1px solid #ead9c5;
+      text-align: center;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: #7c4218;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #fff4e8;
+      border: 1px solid #ecd3b8;
+    }
+
+    .brand-mini {
+      font-weight: 900;
+      font-size: 18px;
+      background: linear-gradient(90deg, #d62828, #f77f00, #2a9d8f, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h1 {
+      margin: 6px 0 8px;
+      font-size: 28px;
+      color: #2c1810;
+    }
+
+    .subtitle {
+      margin: 0 0 26px;
+      color: #6b5344;
+      font-size: 15px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .choice-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: 20px;
+      padding: 32px 20px;
+      color: #ffffff;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .food-card {
+      background: linear-gradient(135deg, #d62828, #f77f00);
+      box-shadow: 0 12px 26px rgba(214, 40, 40, 0.24);
+    }
+
+    .drink-card {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      box-shadow: 0 12px 26px rgba(29, 78, 216, 0.24);
+    }
+
+    .choice-icon {
+      font-size: 44px;
+      margin-bottom: 12px;
+    }
+
+    .choice-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .choice-desc {
+      font-size: 14px;
+      opacity: 0.92;
+    }
+
+    @media (max-width: 600px) {
+      .choice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="menu-wrap">
+    <div class="top-bar">
+      <a href="index.html" class="back-link">← ወደ መጀመሪያ (Home)</a>
+      <span class="brand-mini">Great Restaurant</span>
+    </div>
+
+    <h1>Menu</h1>
+    <p class="subtitle">የሚፈልጉትን ክፍል ይምረጡ — Food ወይም Drink</p>
+
+    <div class="choice-grid">
+      <a href="food.html" class="choice-card food-card">
+        <span class="choice-icon">🍽️</span>
+        <span class="choice-title">Food</span>
+        <span class="choice-desc">5 ዘመናዊ ምግቦች ከሙሉ Nutrient ዝርዝር ጋር</span>
+      </a>
+
+      <a href="drink.html" class="choice-card drink-card">
+        <span class="choice-icon">🥤</span>
+        <span class="choice-title">Drink</span>
+        <span class="choice-desc">Alcohol እና Soft Drink አማራጮች</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
